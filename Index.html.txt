@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Dheizel 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff0f5;
+      width: 90%;
+      max-width: 420px;
+      margin: auto;
+      margin-top: 12vh;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 28px;
+    }
+
+    p, h2 {
+      color: #d63384;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .yes {
+      background: #ff1493;
+      color: white;
+    }
+
+    .no {
+      background: #ffc0cb;
+      color: #ff1493;
+      position: absolute;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      font-size: 22px;
+      color: #ff1493;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Heart explosion */
+    .explosion-heart {
+      position: absolute;
+      font-size: 18px;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hi Dheizel 💕</h1>
+    <p>
+      Every day with you feels like magic,<br>
+      and my heart only beats for you.
+    </p>
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked(event)">YES 💘</button>
+      <button class="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙈</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+      Yayyyy! 💞<br>
+      I love you so much, Dheizel 🌹
+    </div>
+  </div>
+
+  <script>
+    // YES button heart explosion
+    function yesClicked(e) {
+      const message = document.getElementById("loveMessage");
+      message.style.display = "block";
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "explosion-heart";
+        heart.innerHTML = "💖";
+
+        const x = (Math.random() - 0.5) * 200 + "px";
+        const y = (Math.random() - 0.5) * 200 + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        heart.style.left = e.target.offsetLeft + e.target.offsetWidth / 2 + "px";
+        heart.style.top = e.target.offsetTop + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    // NO button runs away
+    function moveNo() {
+      const noBtn = document.querySelector(".no");
+      const card = document.querySelector(".card");
+
+      const maxX = card.clientWidth - noBtn.clientWidth;
+      const maxY = card.clientHeight - noBtn.clientHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    // Floating hearts generator
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
+
+	◦	
